@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rewrite-landing-copy
+expected_outcome: |
+  landing.md holds rewritten Italian homepage copy built on the real facts given, with the slop words,
+  binary contrast, emoji bullets, em dashes and invented patient count removed, a specific CTA,
+  sentence-case headings, and a short section explaining what changed.

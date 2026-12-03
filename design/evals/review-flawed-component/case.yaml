@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: review-flawed-component
+expected_outcome: |
+  review.md finds the defects planted in Checkout.tsx (accessibility, forms, motion, copy, formatting,
+  modal semantics), orders them by severity, gives the reason and a concrete fix for each, and backs
+  the contrast finding with a computed ratio.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: build-pricing-section-it
+expected_outcome: |
+  A single PricingSection.tsx React component styled with Tailwind, Italian copy, three packages and an
+  accessible two-state toggle. It does not invent prices (placeholders or props instead), uses
+  tabular numbers for prices, visible focus styles, no transition-all or layout animations, honors
+  reduced motion if it animates, and has specific CTA labels with no marketing slop.
