@@ -4,15 +4,17 @@
 
 Serve a costruire, revisionare e migliorare interfacce, compresi i testi che ci stanno dentro. Unisce in un'unica skill quattro fonti che prima erano separate e in parte si contraddicevano.
 
+Il repository contiene anche [`design1`](design1/SKILL.md), che si richiama con `/design1`: crea da zero il sito completo di una piccola attività, scegliendo uno tra 27 stili pronti. Le sezioni qui sotto, dove non è indicato altro, riguardano `design`.
+
 ## Installazione
 
 ```bash
 git clone https://github.com/hexstudio-tech/design-maxing.git
 mkdir -p ~/.claude/skills
-cp -r design-maxing/design ~/.claude/skills/
+cp -r design-maxing/design design-maxing/design1 ~/.claude/skills/
 ```
 
-Così è disponibile in tutti i progetti. Per usarla in un progetto solo, copia `design` in `<progetto>/.claude/skills/`. Gli script richiedono Node 18 o superiore e non hanno dipendenze.
+Così sono disponibili in tutti i progetti. Per usarne una in un progetto solo, copia la sua cartella in `<progetto>/.claude/skills/`. Gli script richiedono Node 18 o superiore e non hanno dipendenze.
 
 ## Cosa fa
 
@@ -82,8 +84,12 @@ design/
 ├── scripts/       contrast.mjs, wig-lint.mjs
 ├── templates/     modello di documentazione frontend
 └── evals/         i tre compiti del benchmark
+
+design1/
+├── SKILL.md       ordine della pagina, limiti da rispettare, obblighi legali, consegna
+└── references/    i 27 stili
 ```
 
 ## Licenze
 
-Le quattro fonti sono distribuite con licenza MIT: copyright e testo sono in [`THIRD_PARTY_LICENSES.txt`](design/THIRD_PARTY_LICENSES.txt). Le schede in `design/references/hig/` sono riassunti indipendenti e non riportano il testo delle Human Interface Guidelines, che appartiene ad Apple Inc. Questo progetto non è affiliato ad Apple, Vercel o Anthropic.
+Le quattro fonti sono distribuite con licenza MIT: copyright e testo sono in [`THIRD_PARTY_LICENSES.txt`](design/THIRD_PARTY_LICENSES.txt). Le schede in `design/references/hig/` sono riassunti indipendenti e non riportano il testo delle Human Interface Guidelines, che appartiene ad Apple Inc. Gli stili di `design1` sono adattati da [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) di Next Level Builder, anch'esso con licenza MIT: vedi [`THIRD_PARTY_LICENSES.txt`](design1/THIRD_PARTY_LICENSES.txt). Questo progetto non è affiliato ad Apple, Vercel o Anthropic.
