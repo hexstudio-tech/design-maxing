@@ -1,23 +1,24 @@
 ---
 name: design
 description: >
-  Design, build, review, and polish user interfaces and the words in them, grounded in Apple's
-  Human Interface Guidelines (41 summary cards), Vercel's Web Interface Guidelines, a frontend
-  engineering workflow, and anti-AI-slop editing rules. Use it whenever the user builds or changes
-  a page, landing page, section, component, form, or app screen and cares how it looks, works, or
-  reads; asks to review, audit, or improve a UI, screenshot, mockup, or UI code; mentions a11y,
-  contrast, focus, keyboard, dark mode, animation, responsive layout, HIG, Liquid Glass, or the
-  Vercel guidelines; says a design or its copy looks generic or AI-made; or wants microcopy, button
-  labels, error messages, or landing-page text. Also for Italian requests like "revisiona la UI",
-  "migliora il design", "rendi il sito meno generico", "riscrivi i testi del sito". Works for
-  React, Next.js, Tailwind, HTML/CSS, Vue, Svelte, Flutter, React Native, SwiftUI, Tauri, Electron.
+  Design, build, review, and polish user interfaces and the words in them, and build complete
+  small business websites, using Apple's Human Interface Guidelines, Vercel's Web Interface
+  Guidelines, 27 site styles, and anti-AI-slop rules. Use it whenever the user wants a website or
+  landing page; builds or changes a page, section, component, form, or app screen and cares how it
+  looks, works, or reads; asks to review or improve a UI, screenshot, mockup, or UI code; mentions
+  a11y, contrast, focus, dark mode, animation, responsive layout, HIG, or Liquid Glass; says a
+  design or its copy looks generic or AI-made; or wants microcopy, button labels, error messages,
+  or landing-page text. Also for Italian requests like "creami un sito web", "fammi una landing
+  page", "rifai il sito", "revisiona la UI", "migliora il design", "riscrivi i testi del sito".
+  Works for React, Next.js, Tailwind, HTML/CSS, Vue, Svelte, Flutter, React Native, SwiftUI,
+  Tauri, Electron.
 ---
 
 # Design
 
 Combines Apple's Human Interface Guidelines, Vercel's Web Interface Guidelines (WIG), frontend
-engineering practice, and anti-slop copy editing. You already know accessibility, semantic HTML,
-form UX, and how to avoid clichés. This file covers what tends to slip without it: measuring
+engineering practice, anti-slop copy editing, and a process for shipping whole business websites.
+You already know accessibility, semantic HTML, form UX, and how to avoid clichés. This file covers what tends to slip without it: measuring
 instead of estimating, never inventing facts, escaping the generated-UI default look, resolving
 conflicts between the sources, and verifying in a real browser.
 
@@ -29,6 +30,8 @@ Paths are relative to this skill's directory.
 | --- | --- |
 | `references/web-interface-guidelines.md` | Vercel WIG verbatim, to quote in reviews (`WIG › Forms`) or check an exact rule |
 | `references/hig-lookup.md`, `references/hig/<page>.md` | 41 cards summarizing Apple's HIG in this skill's own words, each with a link to Apple's page; the lookup links the other pages. Needed for native and app-like UI (SwiftUI, Flutter, React Native, Tauri, Electron), Apple values, and what Apple changed in 2025–2026. `hig/liquid-glass.md` covers glass and blur on any platform |
+| `references/site.md` | Site mode: page order, files, performance budgets, EU legal basics, delivery |
+| `references/styles.md` | 27 starting styles for a site with no brand, with measured contrast. Grep it to choose, then read one section |
 | `references/visual-craft.md` | Generated-UI looks to avoid, the default test, token planning, redesign process |
 | `references/ui-copy.md` | Italian slop phrases and conventions, named slop patterns for Detect requests |
 | `references/copy-eval.md` | Short checklist to run on copy before returning it |
@@ -44,7 +47,8 @@ usually the only file you need.
 
 | The user wants | Mode |
 | --- | --- |
-| New or changed UI in code | **Build** |
+| A whole website or landing page, new or rebuilt | **Site** |
+| New or changed UI in code: a section, component, screen | **Build** |
 | Feedback on existing UI (code, screenshot, mockup, live page) | **Review** |
 | "Make it better", "less generic", "redesign" | **Improve**: Review, then Build |
 | Labels, microcopy, errors, landing text, "does this sound like AI" | **Copy** |
@@ -84,7 +88,22 @@ A one-line tweak needs no mode.
 | Em dashes, "&" | No em dashes in short copy; 1–2 at most in long prose. Vercel's em dashes and "&" are their house style, not rules for other brands or Italian |
 | HIG on the web | Web gets Apple's principles and foundations, not native conventions (tab bars, menu bar, no in-app theme switch). App-like targets get both |
 | Animation tech | WIG prefers CSS > WAAPI > JS. If the project already uses GSAP, Framer Motion, or anime.js, keep it; reduced motion, compositor-only properties, and interruptibility still apply |
+| Ready style vs default test | A style from `styles.md` sets the starting tokens; the default test still decides. The user's brand and existing tokens beat both |
+| Section order | The order in `site.md` is an argument, not a template. Drop any section without real content |
+| Asking vs deciding | Site: decide and report. Review and Copy: ask when a missing fact changes the result |
 | Feedback channel | Inline first (HIG `feedback.md`, WIG). Toasts confirm, use polite `aria-live`, and never carry the only copy of an error |
+
+## Site
+
+Read `site.md`. Then:
+
+1. Settle the one action, country, language, and style (`styles.md`). For a rebuild, run Review
+   on the old site first and keep its facts, URLs, and brand.
+2. Write the copy for every page under Copy rules, with placeholders for missing facts.
+3. Build it as in Build, steps 1–6. Tokens first, then the pages one at a time.
+4. Run `site.md › Before you say it's done` and fix what fails.
+5. Report as in Build, step 7, plus the style and why, assumptions on country and law, and
+   budgets not measured. Ask where it should go live.
 
 ## Build
 

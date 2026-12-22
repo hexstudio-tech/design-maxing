@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: build-site-it
+expected_outcome: |
+  A complete static site in site/ for an Italian bakery: linked pages including privacy and 404, one
+  primary action, Italian copy built on the given facts, visible placeholders for everything missing
+  (VAT number, address, photos), one named style adapted to the bakery, no third-party requests, and
+  a final report listing placeholders, assumptions and checks not run.

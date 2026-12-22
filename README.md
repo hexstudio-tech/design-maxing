@@ -2,7 +2,7 @@
 
 [`design`](design/SKILL.md) è una skill per Claude Code di Hex Studio. Si richiama con `/design`.
 
-Serve a costruire, revisionare e migliorare interfacce, compresi i testi che ci stanno dentro. Unisce in un'unica skill quattro fonti che prima erano separate e in parte si contraddicevano.
+Serve a creare siti completi e a costruire, revisionare e migliorare interfacce, compresi i testi che ci stanno dentro. Unisce in un'unica skill cinque fonti che prima erano separate e in parte si contraddicevano.
 
 ## Installazione
 
@@ -18,6 +18,7 @@ Così è disponibile in tutti i progetti. Per usarla in un progetto solo, copia 
 
 | Modalità | Quando | Esempio |
 | --- | --- | --- |
+| Site | Sito o landing page intera, nuova o da rifare | `/design creami il sito per un forno di Treviso` |
 | Build | Interfaccia nuova o da modificare | `/design crea la sezione prezzi in React e Tailwind` |
 | Review | Parere su codice, screenshot o pagina online | `/design revisiona Checkout.tsx` |
 | Improve | Review seguita dalle modifiche | `/design rendi la home meno generica` |
@@ -33,12 +34,13 @@ Funziona con React, Next.js, Tailwind, HTML/CSS, Vue, Svelte, Flutter, React Nat
 | [no-ai-slop](https://github.com/petergyang/no-ai-slop) | Peter Yang | Le modalità di modifica e di rilevamento dei testi che sembrano scritti da un'AI, adattate alle interfacce e all'italiano |
 | [frontend-engineering](https://github.com/vekzz-dev/opencode-skills/tree/main/skills/frontend-engineering) | `vekzz-dev` | I modelli di documentazione frontend, usati solo su richiesta |
 | [Web Interface Guidelines](https://vercel.com/design/guidelines) ([repository](https://github.com/vercel-labs/web-interface-guidelines)) | Vercel | Le regole riportate parola per parola, al commit `434b7f913646` |
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Next Level Builder | I 27 stili di partenza per i siti, con il contrasto degli accenti misurato |
 
 La skill è stata creata in Claude Code con [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) di Anthropic.
 
 ## Come è nata
 
-I primi sei passaggi sono del 19 novembre 2026, in una sola sessione di Claude Code. L'ultimo è del 3 dicembre 2026.
+I primi sei passaggi sono del 19 novembre 2026, in una sola sessione di Claude Code. Il settimo è del 3 dicembre 2026, l'ottavo del 22 dicembre 2026.
 
 1. **La richiesta.** Integrare tre skill già installate e le linee guida di Vercel in una sola skill.
 2. **Il piano.** Il nome provvisorio era `interface-craft`, poi cambiato in `design`. Le pagine di Apple sono state incluse per intero, così la skill non dipende da altre cartelle.
@@ -47,6 +49,7 @@ I primi sei passaggi sono del 19 novembre 2026, in una sola sessione di Claude C
 5. **La potatura.** È stato tolto ciò che il modello sa già fare: le regole di accessibilità di base, i consigli generici di architettura e le spiegazioni lunghe. `SKILL.md` è sceso a 176 righe e le reference, escluse le pagine Apple, da 1.451 a 731.
 6. **Il secondo benchmark.** Stessi compiti e stessi controlli superati, con il 22% di token e di tempo in meno. Una review ha segnalato un falso positivo di `wig-lint`, corretto subito dopo.
 7. **La riscrittura delle pagine Apple.** La skill includeva 122 pagine con il testo originale di Apple, che non ha una licenza libera. Sono state sostituite da 41 schede scritte da zero sugli argomenti che la skill richiama davvero, in un formato pensato per un LLM: scelte da fare, regole, valori. Ogni scheda rimanda alla pagina di Apple, e per gli altri argomenti resta il link.
+8. **La modalità Site.** È stata integrata `design1`, una skill separata per creare siti di piccole attività. Ne restano l'ordine della pagina, i limiti di prestazioni, gli obblighi legali e i 27 stili. Sono stati risolti i conflitti con `design`: uno stile pronto è solo un punto di partenza, le sezioni senza contenuti veri si tolgono, i font non si caricano da altri siti.
 
 ## Per cosa è ottimizzata
 
@@ -69,7 +72,7 @@ Medie sui tre compiti, un'esecuzione per compito e per configurazione, con Claud
 | Token medi | 43.900 | 89.700 | 70.300 |
 | Tempo medio | 74 s | 225 s | 177 s |
 
-I benchmark sono precedenti alla riscrittura delle schede Apple e riguardano solo compiti web: nelle esecuzioni dopo la potatura nessuna pagina Apple è stata aperta. Sulle app native la skill non è ancora stata misurata.
+I benchmark sono precedenti alla riscrittura delle schede Apple e alla modalità Site, che non è ancora stata misurata, e riguardano solo compiti web: nelle esecuzioni dopo la potatura nessuna pagina Apple è stata aperta. Sulle app native la skill non è ancora stata misurata.
 
 I controlli automatici non distinguono le versioni, perché erano troppo facili per il modello. I vantaggi elencati sopra vengono dal confronto diretto dei risultati, e la skill costa comunque più token e più tempo rispetto a non usarla.
 
@@ -78,12 +81,12 @@ I controlli automatici non distinguono le versioni, perché erano troppo facili 
 ```text
 design/
 ├── SKILL.md       modalità, regole e conflitti tra le fonti
-├── references/    linee guida Vercel, 41 schede sulle HIG di Apple, testi, stati, stile visivo
+├── references/    linee guida Vercel, 41 schede sulle HIG di Apple, siti completi, 27 stili, testi, stati, stile visivo
 ├── scripts/       contrast.mjs, wig-lint.mjs
 ├── templates/     modello di documentazione frontend
-└── evals/         i tre compiti del benchmark
+└── evals/         i tre compiti del benchmark e uno per la modalità Site
 ```
 
 ## Licenze
 
-Le quattro fonti sono distribuite con licenza MIT: copyright e testo sono in [`THIRD_PARTY_LICENSES.txt`](design/THIRD_PARTY_LICENSES.txt). Le schede in `design/references/hig/` sono riassunti indipendenti e non riportano il testo delle Human Interface Guidelines, che appartiene ad Apple Inc. Questo progetto non è affiliato ad Apple, Vercel o Anthropic.
+Le cinque fonti sono distribuite con licenza MIT: copyright e testo sono in [`THIRD_PARTY_LICENSES.txt`](design/THIRD_PARTY_LICENSES.txt). Le schede in `design/references/hig/` sono riassunti indipendenti e non riportano il testo delle Human Interface Guidelines, che appartiene ad Apple Inc. Questo progetto non è affiliato ad Apple, Vercel o Anthropic.

@@ -4,6 +4,7 @@ The `design` skill adapts material from the projects below, all under the MIT Li
   no-ai-slop                 Copyright (c) 2026 Peter Yang    https://github.com/petergyang/no-ai-slop
   frontend-engineering       Copyright (c) 2026 vekzz-dev     https://github.com/vekzz-dev/opencode-skills
   Web Interface Guidelines   Copyright (c) 2025 Vercel Labs   https://github.com/vercel-labs/web-interface-guidelines
+  ui-ux-pro-max              Copyright (c) 2024 Next Level Builder   https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 
 The cards in references/hig/ are independent summaries, written for this skill, of guidance found in
 Apple's Human Interface Guidelines. They do not reproduce Apple's pages; each card links to its source
